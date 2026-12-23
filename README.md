@@ -1,2 +1,1 @@
-# muse-connection-fix-report
-گزارش فارسی بازگرداندن اتصال و اکانت Muse روی رایانهٔ ویندوزی (بدون داده‌های شخصی)
+PLACEHOLDER
