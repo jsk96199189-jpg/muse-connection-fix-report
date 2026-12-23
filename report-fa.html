@@ -1,1 +1,308 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش بازگرداندن اکانت Muse</title>
+<style>
+  :root {
+    --ink: #1b2330;
+    --muted: #5c6a7d;
+    --line: #e2e8f0;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --brand: #6d28d9;
+    --brand-soft: #f3eefe;
+    --ok: #0f766e;
+    --ok-soft: #e6f6f3;
+    --warn: #b45309;
+    --warn-soft: #fff4e5;
+    --bad: #b91c1c;
+    --bad-soft: #fdeceb;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 32px 16px 56px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Vazirmatn", "Sahel", "Segoe UI", Tahoma, "Iranian Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.95;
+  }
+  .page { max-width: 880px; margin: 0 auto; }
+  header.hero {
+    background: linear-gradient(135deg, #3b1d73 0%, #6d28d9 60%, #8b5cf6 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 10px 30px rgba(59, 29, 115, .22);
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.85rem; line-height: 1.5; }
+  header.hero p { margin: 0; opacity: .92; font-size: .98rem; }
+  header.hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  header.hero .meta span {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: .85rem;
+  }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-top: 18px;
+    box-shadow: 0 2px 8px rgba(27, 35, 48, .04);
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--brand);
+  }
+  h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: .95rem;
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+  p { margin: 0 0 10px; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 6px 0 0; padding-right: 22px; }
+  li { margin-bottom: 6px; }
+  li:last-child { margin-bottom: 0; }
+  code, .ltr {
+    direction: ltr;
+    unicode-bidi: embed;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+    font-size: .92em;
+  }
+  code {
+    background: #f1f5f9;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  pre {
+    direction: ltr;
+    text-align: left;
+    margin: 12px 0 0;
+    padding: 14px 16px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+    font-size: .9rem;
+    line-height: 1.7;
+  }
+  pre code { background: none; border: none; padding: 0; color: inherit; }
+  .verdict {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--ok-soft);
+    border: 1px solid #b7e2da;
+    color: #0b4f49;
+  }
+  .verdict strong { color: var(--ok); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: .95rem;
+  }
+  caption {
+    caption-side: top;
+    text-align: right;
+    color: var(--muted);
+    font-size: .86rem;
+    padding-bottom: 6px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 12px;
+    text-align: right;
+  }
+  th { background: #f8fafc; font-weight: 700; }
+  tr:nth-child(even) td { background: #fbfcfe; }
+  .ltr-cell { direction: ltr; text-align: left; }
+  .badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 1px 10px;
+    font-size: .82rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: #b7e2da; }
+  .badge.bad { background: var(--bad-soft); color: var(--bad); border-color: #f6c9c6; }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: #f6d9b3; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+  .tile {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #fcfdff;
+  }
+  .tile .k { color: var(--muted); font-size: .84rem; }
+  .tile .v { font-weight: 700; margin-top: 2px; }
+  .callout {
+    border-right: 4px solid var(--warn);
+    background: var(--warn-soft);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 12px;
+  }
+  .callout p { margin: 0; }
+  footer.note {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: .86rem;
+    line-height: 1.9;
+    padding: 0 6px;
+  }
+  @media (max-width: 560px) {
+    body { padding: 16px 10px 40px; }
+    header.hero { padding: 22px 18px; }
+    header.hero h1 { font-size: 1.45rem; }
+    section.card { padding: 18px 16px; }
+    th, td { padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <h1>گزارش بازگرداندن اکانت Muse</h1>
+    <p>مستندسازی کارهایی که برای بازگرداندن اتصال و حساب Muse روی رایانهٔ ویندوزی انجام شد</p>
+    <div class="meta">
+      <span>نسخهٔ گزارش: ۱.۰</span>
+      <span>تاریخ: ۲ دی ۱۴۰۵ — ۲۳ دسامبر ۲۰۲۶</span>
+      <span>بستهٔ Muse: 6.39.200.0</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2><span class="num">۱</span>خلاصهٔ اجرایی</h2>
+    <p>مشکل از اکانت نبود. یک تنظیم معیوب با مقدار <code>host-resolver-rules</code> در سیاست WebView2 باعث خطای راه‌اندازی Muse و قطع اتصال می‌شد.</p>
+    <p>این سیاست با یک پروکسی محلی ساده (<code>--proxy-server=socks5://127.0.0.1:61090</code>) جایگزین شد، متغیرهای پروکسی تنظیم شدند و Muse دوباره اجرا شد. برنامه بالا آمد و اتصال شبکه برقرار شد؛ سپس کاربر خودش با حساب شخصی‌اش وارد شد.</p>
+    <div class="verdict"><strong>نتیجه:</strong> اتصال و حساب Muse بازگشت. دو مورد هم اعمال نشد که در بخش ۵ آمده است.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۲</span>بررسی اولیه</h2>
+    <div class="grid">
+      <div class="tile">
+        <div class="k">بستهٔ نصب</div>
+        <div class="v"><span class="ltr">Facebook.Muse 6.39.200.0</span> — نصب‌شده و سالم</div>
+      </div>
+      <div class="tile">
+        <div class="k">موتور نمایش</div>
+        <div class="v">WebView2 Runtime — موجود</div>
+      </div>
+      <div class="tile">
+        <div class="k">پروکسی محلی</div>
+        <div class="v">SOCKS5 روی <span class="ltr">127.0.0.1:61090</span> — فعال</div>
+      </div>
+    </div>
+
+    <table>
+      <caption>نتیجهٔ تست endpointهای مرتبط</caption>
+      <thead>
+        <tr>
+          <th>Endpoint</th>
+          <th>نتیجه</th>
+          <th>وضعیت</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ltr-cell">muse.ai</td>
+          <td>پاسخ سالم</td>
+          <td><span class="badge ok">سالم</span></td>
+        </tr>
+        <tr>
+          <td class="ltr-cell">auth.meta.com</td>
+          <td>پاسخ سالم</td>
+          <td><span class="badge ok">سالم</span></td>
+        </tr>
+        <tr>
+          <td class="ltr-cell">agent.meta.ai</td>
+          <td>پاسخ سالم</td>
+          <td><span class="badge ok">سالم</span></td>
+        </tr>
+        <tr>
+          <td class="ltr-cell">auth.muse.ai</td>
+          <td>کد ۴۰۴</td>
+          <td><span class="badge warn">۴۰۴</span></td>
+        </tr>
+        <tr>
+          <td class="ltr-cell">hatch-api.meta.ai</td>
+          <td>کد ۴۰۳</td>
+          <td><span class="badge warn">۴۰۳</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px">یعنی زیرساخت و مسیر شبکه سالم بود و خطای راه‌اندازی از تنظیم معیوب سیاست WebView2 می‌آمد، نه از اکانت کاربر.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۳</span>کارهای انجام‌شده</h2>
+    <ul>
+      <li>جایگزین‌کردن سیاست WebView2 با پروکسی سادهٔ <code>--proxy-server=socks5://127.0.0.1:61090</code> به‌جای مقدار معیوب <code>host-resolver-rules</code>.</li>
+      <li>تنظیم متغیرهای پروکسی در حساب کاربر ویندوز تا خود برنامه هم از همان مسیر محلی عبور کند.</li>
+      <li>راه‌اندازی دوبارهٔ Muse و تأیید موفقیت راه‌اندازی با پیام:</li>
+    </ul>
+    <pre><code>Rollout config status=ready source=network</code></pre>
+    <ul style="margin-top:12px">
+      <li>برگرداندن تنظیمات زبان، منطقه و <span class="ltr">GeoID</span> به حالت قبلی، بعد از اینکه مشخص شد مشکلی از آن‌ها نبود.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۴</span>ورود به حساب</h2>
+    <p>ورود به حساب توسط خود کاربر و با حساب شخصی‌اش در پنجرهٔ Muse انجام شد. رمز و کد تأیید فقط در اختیار کاربر بود و در جایی ذخیره یا ثبت نشد.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۵</span>موارد اعمال‌نشده</h2>
+    <ul>
+      <li><strong>پچ نسخهٔ <span class="ltr">6.39.200.0</span>:</strong> این نسخه پشتیبانی نشد؛ حتی با اعمال اجباری (<span class="ltr">force</span>) هم فقط ۴۱ بخش از ۵۱ بخش اعمال شد و پچ کامل نشد.</li>
+      <li><strong>حصار فایروال:</strong> اعمال نشد، چون باعث ایجاد باگ و قطع‌شدن دیگر برنامه‌های مبتنی بر WebView2 می‌شد.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۶</span>نکات پایداری</h2>
+    <div class="callout">
+      <p><strong>پنجرهٔ Muse Cleaner باید باز بماند؛</strong> پروکسی داخلی داخل همین پنجره است و بستن آن اتصال Muse را قطع می‌کند.</p>
+    </div>
+    <div class="callout">
+      <p>اگر سیاست WebView2 دوباره به <code>host-resolver-rules</code> برگشت، باید دوباره به پروکسی سادهٔ <code>--proxy-server=socks5://127.0.0.1:61090</code> برگردانده شود.</p>
+    </div>
+  </section>
+
+  <footer class="note">
+    این گزارش برای انتشار عمومی آماده شده است. همهٔ شناسه‌های شخصی، از جمله ایمیل حساب، نام کاربری ویندوز، نام دستگاه، مسیرهای پروفایل، نشانی IP عمومی و توکن‌ها حذف شده‌اند. در متن هرجا به حساب کاربر اشاره شده، منظور «حساب شخصی کاربر» است و هرجا به سیستم اشاره شده، «رایانهٔ ویندوزی». نشانی <span class="ltr">127.0.0.1</span> یک نشانی محلی (loopback) است و اطلاعاتی از شبکه یا هویت کاربر را نشان نمی‌دهد.
+  </footer>
+
+</div>
+</body>
+</html>
